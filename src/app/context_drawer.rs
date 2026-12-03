@@ -11,10 +11,6 @@ use super::Cosmic;
 
 impl Cosmic {
     pub fn context_drawer<'a>(app: &'a App) -> Option<ContextDrawer<'a, Message>> {
-        if !app.core().window.show_context {
-            return None;
-        }
-
         Some(match app.cosmic.context_page {
             ContextPage::About => app::context_drawer::about(
                 &app.cosmic.about,

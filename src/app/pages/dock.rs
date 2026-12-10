@@ -173,12 +173,12 @@ impl Dock {
                             widget::row(vec![])
                                 .push(
                                     widget::slider(
-                                        0..=4000,
+                                        0..=1000,
                                         self.autohide_behavior.transition_time,
                                         Message::SetTransitionTime,
                                     )
-                                    .breakpoints(&[1000, 2000, 3000])
-                                    .step(100u32),
+                                    .breakpoints(&[200, 400, 600, 800])
+                                    .step(50u32),
                                 )
                                 .push(widget::text(format!(
                                     "{} ms",

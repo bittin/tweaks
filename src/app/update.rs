@@ -24,14 +24,14 @@ impl Cosmic {
             }
             Message::ToggleContextPage(page) => {
                 if app.cosmic.context_page == page {
-                    app.core_mut().window.show_context = !app.core().window.show_context;
+                    app.core_mut().toggle_show_context();
                 } else {
                     app.cosmic.context_page = page;
-                    app.core_mut().window.show_context = true;
+                    app.core_mut().set_show_context(true);
                 }
             }
             Message::ToggleContextDrawer => {
-                app.core_mut().window.show_context = !app.core().window.show_context;
+                app.core_mut().toggle_show_context();
             }
             Message::Dock(message) => tasks.push(app.dock.update(message).map(cosmic::action::app)),
             Message::Panel(message) => {

@@ -2,8 +2,9 @@ use action::TweaksAction;
 use context::ContextPage;
 use cosmic::{
     Application, Core, Element,
-    app::{self, Task, context_drawer::ContextDrawer},
-    iced, widget,
+    app::{self, Task},
+    iced,
+    widget::{self, ContextDrawer},
 };
 use std::collections::{HashMap, VecDeque};
 
@@ -91,7 +92,7 @@ impl Application for App {
         Cosmic::on_nav_select(self, id)
     }
 
-    fn context_drawer<'a>(&'a self) -> Option<ContextDrawer<'a, Self::Message>> {
+    fn context_drawer<'a>(&'a self) -> ContextDrawer<'a, Self::Message> {
         Cosmic::context_drawer(self)
     }
 
